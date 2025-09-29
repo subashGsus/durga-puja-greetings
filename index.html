@@ -25,7 +25,7 @@
         align-items: flex-end;
         justify-content: center;
         min-height: 100vh;
-        background-color: var(--dark-color);
+        background: linear-gradient(135deg, #1da8e0, #9dccb2, #edbcad, #ed6ca4);
         overflow: hidden;
         perspective: 1000px;
       }
@@ -33,10 +33,19 @@
       .title {
         position: absolute;
         top: 30px;
-        font-size: 45px;
-        color: white;
+        font-size: clamp(1rem, 4vw + 0.5rem, 3rem); /* fluid scaling */
+        background: linear-gradient(135deg, #1da8e0, #9dccb2, #edbcad, #ed6ca4);
+        -webkit-background-clip: text; /* for Chrome/Safari */
+        -webkit-text-fill-color: transparent; /* makes the text itself transparent */
+        background-clip: text; /* standard */
+        color: transparent; /* fallback */
         z-index: 999;
         font-family: "Poppins", sans-serif;
+        text-align: center;
+        max-width: 90%;
+        line-height: 1.3;
+        word-wrap: break-word; /* prevents overflow */
+        white-space: normal; /* allow wrapping */
       }
 
       .reloadBtn {
@@ -196,7 +205,8 @@
         transform: translate(-50%, -100%);
         width: 8vmin;
         height: 8vmin;
-        background-color: #6bf0ff;
+        /* background-color: #6bf0ff; */
+        background: linear-gradient(135deg, #1da8e0, #9dccb2, #edbcad, #ed6ca4);
         filter: blur(10vmin);
       }
       .flower__leaf {
@@ -207,7 +217,14 @@
         height: 11vmin;
         border-radius: 51% 49% 47% 53%/44% 45% 55% 69%;
         background-color: #a7ffee;
-        background-image: linear-gradient(to top, #54b8aa, #a7ffee);
+        /* background-image: linear-gradient(to top, #54b8aa, #a7ffee); */
+        background-image: linear-gradient(
+          135deg,
+          #1da8e0,
+          #9dccb2,
+          #edbcad,
+          #ed6ca4
+        );
         transform-origin: bottom center;
         opacity: 0.9;
         box-shadow: inset 0 0 2vmin rgba(255, 255, 255, 0.5);
@@ -227,7 +244,14 @@
         transform-origin: bottom left;
         border-radius: 4vmin 10vmin 4vmin 4vmin;
         transform: translate(0%, 18%) rotateX(70deg) rotate(-43deg);
-        background-image: linear-gradient(to top, #39c6d6, #a7ffee);
+        /* background-image: linear-gradient(to top, #39c6d6, #a7ffee); */
+        background-image: linear-gradient(
+          135deg,
+          #1da8e0,
+          #9dccb2,
+          #edbcad,
+          #ed6ca4
+        );
         z-index: 1;
         opacity: 0.8;
       }
@@ -379,11 +403,7 @@
         height: var(--h);
         border-top-right-radius: var(--h);
         border-bottom-left-radius: var(--h);
-        background-image: linear-gradient(
-          to top,
-          rgba(20, 117, 122, 0.4),
-          #39c6d6
-        );
+        background: linear-gradient(135deg, #1da8e0, #9dccb2, #edbcad, #ed6ca4);
       }
       .flower__line__leaf--1 {
         transform: rotate(70deg) rotateY(30deg);
@@ -428,7 +448,7 @@
         animation: light-ans 4s linear infinite backwards;
       }
       .flower__light:nth-child(odd) {
-        background-color: #23f0ff;
+        background: linear-gradient(135deg, #1da8e0, #9dccb2, #edbcad, #ed6ca4);
       }
       .flower__light--1 {
         left: -2vmin;
@@ -498,7 +518,7 @@
         margin-top: -2px;
         width: var(--line-w);
         height: 25vmin;
-        background-image: linear-gradient(to top, transparent, var(--c));
+        background: linear-gradient(135deg, #1da8e0, #9dccb2, #edbcad, #ed6ca4);
       }
       .flower__grass__leaf {
         --size: 10vmin;
@@ -644,24 +664,33 @@
         animation: flower-g-long-ans 3s linear infinite;
       }
       #poojaGreeting {
-        display: none; /* start hidden */
-        opacity: 0;
-        font-size: 2rem; /* adjust size */
-        color: #fff; /* white text */
+        position: fixed;
+        bottom: 20px;
+        left: 0;
+        font-size: clamp(1rem, 3.5vw + 0.5rem, 2rem);
+        white-space: nowrap; /* prevent wrapping */
+        background: linear-gradient(135deg, #1da8e0, #9dccb2, #edbcad, #ed6ca4);
+        color: transparent;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
         font-family: "Poppins", sans-serif;
-        text-align: center;
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        transition: opacity 1s ease-in-out;
+        z-index: 999;
+        pointer-events: none;
+        user-select: none;
+
+        /* Continuous scrolling animation */
+        animation: scrollLeftToRight 15s linear infinite;
       }
 
-      #poojaGreeting.show {
-        display: block;
-        opacity: 1;
+      @keyframes scrollLeftToRight {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
       }
-
       @keyframes flower-g-long-ans {
         0%,
         100% {
@@ -1306,14 +1335,92 @@
       .not-loaded * {
         animation-play-state: paused !important;
       }
+      .title {
+        position: absolute;
+        top: 30px;
+        font-size: clamp(1.2rem, 5vw, 3rem); /* responsive base */
+        color: white;
+        z-index: 999;
+        font-family: "Poppins", sans-serif;
+        text-align: center;
+        max-width: 90%;
+        line-height: 1.3;
+      }
+
+      /* =======================
+   RESPONSIVE STYLES
+   ======================= */
+      @media (max-width: 1024px) {
+        .title {
+          font-size: 32px;
+          top: 20px;
+          text-align: center;
+          width: 100%;
+        }
+        .reloadBtn {
+          top: 80px;
+          font-size: 16px;
+          padding: 6px 20px;
+        }
+        #poojaGreeting {
+          font-size: 1.5rem;
+          width: 90%;
+          line-height: 1.4;
+        }
+        .flowers {
+          transform: scale(0.8);
+        }
+      }
+
+      @media (max-width: 768px) {
+        body {
+          align-items: center;
+          overflow-y: auto;
+        }
+        .title {
+          font-size: 26px;
+          top: 15px;
+        }
+        .reloadBtn {
+          top: 65px;
+          font-size: 14px;
+          padding: 6px 16px;
+        }
+        #poojaGreeting {
+          font-size: 1.2rem;
+          width: 95%;
+        }
+        .flowers {
+          transform: scale(0.6);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .title {
+          font-size: 20px;
+          top: 10px;
+        }
+        .reloadBtn {
+          top: 50px;
+          font-size: 12px;
+          padding: 5px 12px;
+        }
+        #poojaGreeting {
+          font-size: 1rem;
+        }
+        .flowers {
+          transform: scale(0.5);
+        }
+      }
     </style>
   </head>
 
   <body class="not-loaded">
+    <div id="bgImage"></div>
     <h1 class="title">May the divine energy of Maa Durga protect you</h1>
     <!-- <button class="reloadBtn" onclick="bloomFlower()">Bloom Flower</button> -->
     <div class="night"></div>
-    <div class="greeting">
+    <div id="poojaGreeting">
       🙏 May Goddess Durga bless you with strength, wisdom, and prosperity.
     </div>
     <div class="flowers">
@@ -1628,37 +1735,35 @@
 
     <script>
       // Remove "not-loaded" class from body
+      const bgImageUrl =
+        "https://www.freepik.com/free-ai-image/vivid-colors-navratri-celebration-festival_144440627.htm#fromView=image_search_similar&page=1&position=2&uuid=666fcc8e-5845-4bf0-9cec-98b99a0a50e1&query=Hindu+goddess+light"; // replace with actual image URL
+      const bgImage = document.getElementById("bgImage");
+
       function bloomFlower() {
         if (document.body.classList.contains("not-loaded")) {
           document.body.classList.remove("not-loaded");
         }
       }
 
-      // Animate greeting: show after 3s, fade in/out, loop
-      function animateGreeting() {
-        const greeting = document.getElementById("poojaGreeting");
-        if (!greeting) return;
+      // function animateGreeting() {
+      //   const greeting = document.getElementById("poojaGreeting");
+      //   if (!greeting) return;
 
-        // Hide it first
-        greeting.style.display = "none";
-        greeting.classList.remove("show");
+      //   greeting.style.display = "none";
+      //   greeting.classList.remove("show", "scroll");
 
-        // Initial delay 3 seconds before showing
-        setTimeout(() => {
-          greeting.style.display = "block"; // make it visible
-          greeting.classList.add("show"); // fade-in
+      //   setTimeout(() => {
+      //     greeting.style.display = "block";
+      //     greeting.classList.add("show", "scroll"); // fade-in + scroll
 
-          // Keep visible for 10 seconds, then fade out
-          setTimeout(() => {
-            greeting.classList.remove("show");
-
-            // Hide completely after fade-out (1s)
-            setTimeout(() => {
-              greeting.style.display = "none";
-            }, 1000);
-          }, 10000);
-        }, 5000);
-      }
+      //     setTimeout(() => {
+      //       greeting.classList.remove("show", "scroll"); // fade-out
+      //       setTimeout(() => {
+      //         greeting.style.display = "none";
+      //       }, 1000);
+      //     }, 10000); // visible duration
+      //   }, 5000); // initial delay
+      // }
 
       window.addEventListener("load", () => {
         // Run bloomFlower immediately and every 10 seconds
@@ -1669,6 +1774,30 @@
         animateGreeting();
         setInterval(animateGreeting, 14000); // 3s delay + 10s visible + 1s fade-out
       });
+
+      // Load background image first
+      const img = new Image();
+      img.src = bgImageUrl;
+      img.onload = () => {
+        // Set as background
+        bgImage.style.backgroundImage = `url('${bgImageUrl}')`;
+        bgImage.style.backgroundSize = "cover";
+        bgImage.style.backgroundPosition = "center";
+        bgImage.style.position = "fixed";
+        bgImage.style.top = 0;
+        bgImage.style.left = 0;
+        bgImage.style.width = "100%";
+        bgImage.style.height = "100%";
+        bgImage.style.zIndex = -1; // behind everything
+        bgImage.style.opacity = 0;
+        bgImage.style.transition = "opacity 1s ease-in-out";
+
+        // Fade in background
+        setTimeout(() => {
+          bgImage.style.opacity = 1;
+          startAnimations();
+        }, 200); // small delay for smooth fade
+      };
     </script>
   </body>
 </html>
